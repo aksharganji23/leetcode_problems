@@ -1,9 +1,11 @@
-class Solution:
-    def isAnagram(self, s: str, t: str) -> bool:
-        character = set(s)
-        if len(s) != len(t):
+class Solution(object):
+    def isAnagram(self, s, t):
+       if len(s) != len(t):
             return False
-        for ch in character:
-            if s.count(ch) != t.count(ch):
-                return False
-        return True
+       h_s = {}
+       h_t = {}
+
+       for i in range(len(s)):
+            h_s[ s[i] ] = h_s.get(s[i] , 0)+1
+            h_t[ t[i] ] = h_t.get(t[i] , 0)+1 
+       return h_s == h_t
