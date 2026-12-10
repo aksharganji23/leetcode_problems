@@ -1,13 +1,8 @@
 class Solution:
     def singleNumber(self, nums: List[int]) -> int:
-        count={}
+        hash_map={}
         for i in nums:
-            if i in count:
-                count[i] += 1
-            else:
-                count[i] = 1
-        for key,value in count.items():
-            if value==1:
-                return key
-
-        
+            hash_map[i]=hash_map.get(i,0)+1
+        for i in list(hash_map.keys()):
+            if hash_map[i]==1:
+                return i
