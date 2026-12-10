@@ -1,6 +1,11 @@
 class Solution:
     def firstUniqChar(self, s: str) -> int:
-        for i in range(len(s)):
-            if s.count(s[i])==1:
+        freq={}
+        for i in s:
+            freq[i]=freq.get(i,0)+1
+        i=0
+        while i<len(s):
+            if freq[s[i]]==1:
                 return i
+            i+=1
         return -1
